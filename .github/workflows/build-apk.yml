@@ -24,7 +24,8 @@ jobs:
 
       - name: Android SDK packages
         run: |
-          yes | sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmake;3.10.2.4988404" "ndk;23.2.8568313" || true
+          sdkmanager --install "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+          sdkmanager --list_installed
 
       - name: Godot and export templates
         run: |
@@ -54,12 +55,12 @@ jobs:
           SETTINGS
 
       - name: Import resources
-        run: ./godot --headless --import || true
+        run: ./godot --headless --editor --import --quit --verbose
 
       - name: Export APK
         run: |
           mkdir -p build
-          ./godot --headless --export-debug "Android" build/nifl_forest.apk
+          ./godot --headless --verbose --export-debug "Android" build/nifl_forest.apk
 
       - uses: actions/upload-artifact@v4
         with:
